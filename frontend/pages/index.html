@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOOKORA — Your Next Chapter Starts Here.</title>
+  <meta name="description" content="BOOKORA ระบบยืม-คืนหนังสือห้องสมุด ค้นพบหนังสือเล่มต่อไปของคุณ">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="index" data-public="1">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Your Next Chapter Starts Here</div>
+        <h1 id="heroTitle">ทุกบทถัดไป เริ่มต้นที่ <span class="hl">BOOKORA</span></h1>
+        <p class="lead" id="heroLead">ค้นพบหนังสือที่น่าสนใจจากคลังของห้องสมุด ยืมได้จริง ตรวจสอบกำหนดคืนได้ทันที ในที่เดียว</p>
+        <form class="hero-search" id="heroSearchForm" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="heroSearchInput" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หรือ ISBN..." aria-label="ค้นหาหนังสือ" autocomplete="off">
+          <button type="submit" class="btn btn-accent">ค้นหา</button>
+        </form>
+        <div class="search-tags" id="searchTags"></div>
+      </div>
+      <div class="hero-visual" id="heroVisual"></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-strip" id="statsStrip"></section>
+
+    <!-- MY READING ACTIVITY -->
+    <section id="activitySection"></section>
+
+    <!-- NEW BOOKS -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">New Arrivals</div>
+          <h2>หนังสือมาใหม่</h2>
+          <p class="sub">หนังสือที่เพิ่งเพิ่มเข้าคลังล่าสุด</p>
+        </div>
+        <a class="link-more" href="catalog.html?sort=newest">ดูทั้งหมด <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div id="newBooks"></div>
+    </section>
+
+    <!-- POPULAR -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Most Borrowed</div>
+          <h2>หนังสือยอดนิยม</h2>
+          <p class="sub">จัดอันดับจากจำนวนครั้งที่มีผู้อ่านยืมจริง</p>
+        </div>
+        <a class="link-more" href="catalog.html?sort=popular">ดูทั้งหมด <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="pop-grid" id="popularBooks"></div>
+    </section>
+
+    <!-- CATEGORIES (DDC) -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Dewey Decimal Classification</div>
+          <h2>หมวดหมู่หนังสือ (DDC)</h2>
+          <p class="sub">10 หมวดหลักตามระบบทศนิยมดิวอี้ คลิกเพื่อสำรวจหนังสือในหมวด</p>
+        </div>
+        <a class="link-more" href="catalog.html">ดูหนังสือทั้งหมด <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </section>
+
+    <footer class="site-foot">
+      <div>
+        <div class="brand-text">BOOKORA<span class="brand-dot">.</span></div>
+        <p>Your Next Chapter Starts Here. · ระบบยืม-คืนหนังสือห้องสมุด</p>
+      </div>
+      <span class="small">© <span id="yearNow"></span> BOOKORA — Library Management System</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/home.js"></script>
+</body>
+</html>

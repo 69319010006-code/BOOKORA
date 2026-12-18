@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการหนังสือ | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="books">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Collection Management</div>
+        <h1>จัดการหนังสือ</h1>
+        <p>เพิ่ม แก้ไข ลบ และค้นหาหนังสือในคลัง พร้อมอัปโหลดรูปปกและกำหนดจำนวนเล่มคงเหลือ</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnAddBook"><i class="fa-solid fa-plus"></i> เพิ่มหนังสือ</button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="input-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" class="input" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง ISBN หรือสำนักพิมพ์..." autocomplete="off" aria-label="ค้นหาหนังสือ">
+      </div>
+      <select id="filterCategory" class="select" aria-label="กรองตามหมวดหมู่"><option value="">ทุกหมวดหมู่</option></select>
+      <select id="filterStatus" class="select" aria-label="กรองตามสถานะ">
+        <option value="">ทุกสถานะ</option>
+        <option value="available">พร้อมให้ยืม</option>
+        <option value="borrowed">ถูกยืมครบ</option>
+      </select>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnReset"><i class="fa-solid fa-rotate-left"></i> ล้างตัวกรอง</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-top">
+        <h3><i class="fa-solid fa-book-open"></i> รายการหนังสือในคลัง</h3>
+        <span class="small muted" id="tableInfo">-</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>หนังสือ</th>
+              <th>หมวดหมู่ (DDC)</th>
+              <th>สำนักพิมพ์</th>
+              <th>ISBN</th>
+              <th>ชั้น</th>
+              <th class="text-center">คงเหลือ / ทั้งหมด</th>
+              <th>สถานะ</th>
+              <th class="text-end">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="bookBody">
+            <tr><td colspan="8" class="loading-row"><span class="spinner"></span> กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span class="info" id="footInfo">-</span>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal เพิ่ม/แก้ไขหนังสือ -->
+  <div class="modal-backdrop-custom" id="bookModal" aria-hidden="true">
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="bookModalTitle">เพิ่มหนังสือ</h3>
+          <p>ข้อมูลหนังสือจะถูกบันทึกลงฐานข้อมูล MySQL จริงทันที</p>
+        </div>
+        <button type="button" class="modal-close" data-close="bookModal" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="bookForm" novalidate>
+        <input type="hidden" id="bookId">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="bookTitle">ชื่อหนังสือ <span class="req">*</span></label>
+            <input type="text" id="bookTitle" name="title" class="input" maxlength="255" placeholder="เช่น การเขียนโปรแกรมด้วยภาษาไพธอน" required>
+            <div class="form-error" data-error="title"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookAuthor">ผู้แต่ง <span class="req">*</span></label>
+            <input type="text" id="bookAuthor" name="author" class="input" maxlength="150" placeholder="ชื่อผู้แต่ง" required>
+            <div class="form-error" data-error="author"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookPublisher">สำนักพิมพ์ <span class="req">*</span></label>
+            <input type="text" id="bookPublisher" name="publisher" class="input" maxlength="150" placeholder="ชื่อสำนักพิมพ์" required>
+            <div class="form-error" data-error="publisher"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookIsbn">ISBN <span class="req">*</span></label>
+            <input type="text" id="bookIsbn" name="isbn" class="input" maxlength="30" placeholder="เช่น 9786161826101" required>
+            <div class="form-error" data-error="isbn"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookCategory">หมวดหมู่ (DDC) <span class="req">*</span></label>
+            <select id="bookCategory" name="category_id" class="select" required><option value="">-- เลือกหมวดหมู่ --</option></select>
+            <div class="form-error" data-error="category_id"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookLocation">ตำแหน่งชั้นจัดเก็บ <span class="req">*</span></label>
+            <input type="text" id="bookLocation" name="location" class="input" maxlength="60" placeholder="เช่น A1-01" required>
+            <div class="form-error" data-error="location"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookTotal">จำนวนหนังสือทั้งหมด (เล่ม) <span class="req">*</span></label>
+            <input type="number" id="bookTotal" name="total_copies" class="input" min="1" max="10000" step="1" value="1" required>
+            <div class="form-error" data-error="total_copies"></div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="bookDescription">คำอธิบาย / เรื่องย่อ</label>
+            <textarea id="bookDescription" name="description" class="textarea" maxlength="3000" placeholder="อธิบายเนื้อหาของหนังสือโดยย่อ (ไม่บังคับ)"></textarea>
+            <div class="form-error" data-error="description"></div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="bookCover">รูปปกหนังสือ</label>
+            <label class="cover-upload" for="bookCover">
+              <div class="cu-preview" id="coverPreview"><i class="fa-regular fa-image fa-2x" style="color:var(--blue-deep)"></i></div>
+              <div class="cu-text">
+                <b>คลิกเพื่อเลือกรูปปก</b>
+                <small>รองรับ JPG, PNG, WEBP, GIF ขนาดไม่เกิน 2 MB (ไม่บังคับ — ถ้าไม่มีรูป ระบบจะสร้างปกจากชื่อเรื่องให้อัตโนมัติ)</small>
+              </div>
+            </label>
+            <input type="file" id="bookCover" name="cover" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
+            <div class="form-error" id="coverError"></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="bookModal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveBook"><i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/books.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการสมาชิก | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="members">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Membership</div>
+        <h1>จัดการสมาชิก</h1>
+        <p>เพิ่ม แก้ไข ลบ ระงับสิทธิ์การยืม และกำหนดโควตาการยืมของสมาชิกแต่ละคน</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnAddMember"><i class="fa-solid fa-user-plus"></i> เพิ่มสมาชิก</button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="input-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" class="input" placeholder="ค้นหารหัสสมาชิก ชื่อ อีเมล เบอร์โทร หรือห้องเรียน..." autocomplete="off" aria-label="ค้นหาสมาชิก">
+      </div>
+      <select id="filterStatus" class="select" aria-label="กรองตามสถานะ">
+        <option value="">ทุกสถานะ</option>
+        <option value="active">ใช้งานได้</option>
+        <option value="suspended">ถูกระงับสิทธิ์</option>
+      </select>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnReset"><i class="fa-solid fa-rotate-left"></i> ล้างตัวกรอง</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-top">
+        <h3><i class="fa-solid fa-users"></i> รายชื่อสมาชิก</h3>
+        <span class="small muted" id="tableInfo">-</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" style="min-width:920px">
+          <thead>
+            <tr>
+              <th>สมาชิก</th>
+              <th>ชื่อผู้ใช้</th>
+              <th>ติดต่อ</th>
+              <th>ห้องเรียน</th>
+              <th class="text-center">โควตาการยืม</th>
+              <th>สถานะ</th>
+              <th class="text-end">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="memberBody">
+            <tr><td colspan="7" class="loading-row"><span class="spinner"></span> กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span class="info" id="footInfo">-</span>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal เพิ่ม/แก้ไขสมาชิก -->
+  <div class="modal-backdrop-custom" id="memberModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="memberModalTitle">เพิ่มสมาชิก</h3>
+          <p>ข้อมูลสมาชิกจะถูกบันทึกลงฐานข้อมูล MySQL จริงทันที</p>
+        </div>
+        <button type="button" class="modal-close" data-close="memberModal" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="memberForm" novalidate>
+        <input type="hidden" id="memberId">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="mFullName">ชื่อ-นามสกุล <span class="req">*</span></label>
+            <input type="text" id="mFullName" name="full_name" class="input" maxlength="150" placeholder="เช่น สมชาย ใจดี" required>
+            <div class="form-error" data-error="full_name"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mClassroom">ห้องเรียน <span class="req">*</span></label>
+            <input type="text" id="mClassroom" name="classroom" class="input" maxlength="50" placeholder="เช่น IT-2/1" required>
+            <div class="form-error" data-error="classroom"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mUsername">ชื่อผู้ใช้ (สำหรับเข้าสู่ระบบ) <span class="req">*</span></label>
+            <input type="text" id="mUsername" name="username" class="input" maxlength="30" placeholder="อังกฤษ/ตัวเลข 4-30 ตัว" autocomplete="off" required>
+            <div class="form-error" data-error="username"></div>
+            <div class="form-hint" id="usernameHint">ใช้เข้าสู่ระบบแทนรหัสสมาชิก</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mEmail">อีเมล <span class="req">*</span></label>
+            <input type="email" id="mEmail" name="email" class="input" maxlength="150" placeholder="name@student.ac.th" required>
+            <div class="form-error" data-error="email"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mPhone">เบอร์โทรศัพท์ <span class="req">*</span></label>
+            <input type="tel" id="mPhone" name="phone" class="input" maxlength="15" placeholder="08xxxxxxxx" required>
+            <div class="form-error" data-error="phone"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mPassword" id="mPasswordLabel">รหัสผ่าน <span class="req">*</span></label>
+            <input type="password" id="mPassword" name="password" class="input" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="new-password" required>
+            <div class="form-error" data-error="password"></div>
+            <div class="form-hint" id="passwordHint">ผู้ใช้จะใช้ชื่อผู้ใช้และรหัสผ่านนี้เข้าสู่ระบบ</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mMaxBooks">จำนวนหนังสือที่ยืมได้สูงสุด (เล่ม) <span class="req">*</span></label>
+            <input type="number" id="mMaxBooks" name="max_books" class="input" min="1" max="20" step="1" value="3" required>
+            <div class="form-error" data-error="max_books"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mStatus">สถานะบัญชี</label>
+            <select id="mStatus" name="status" class="select">
+              <option value="active">ใช้งานได้ (ยืมหนังสือได้)</option>
+              <option value="suspended">ถูกระงับสิทธิ์การยืม</option>
+            </select>
+            <div class="form-error" data-error="status"></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="memberModal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveMember"><i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/members.js"></script>
+</body>
+</html>

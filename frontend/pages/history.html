@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติการยืม-คืน | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="history">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Borrowing History</div>
+        <h1 id="pageTitle">ประวัติการยืม-คืน</h1>
+        <p id="pageSubtitle">แสดงประวัติการยืม การคืน วันที่ครบกำหนด สถานะ และค่าปรับทั้งหมดในระบบ</p>
+      </div>
+    </div>
+
+    <div id="memberNote" class="notice notice-blue mb-3 hidden">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>คุณเข้าสู่ระบบในฐานะสมาชิก ระบบแสดงเฉพาะประวัติการยืม-คืนของคุณเท่านั้น</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="input-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" class="input" placeholder="ค้นหารหัสใบยืม ชื่อสมาชิก ชื่อหนังสือ หรือ ISBN..." autocomplete="off" aria-label="ค้นหาประวัติ">
+      </div>
+      <select id="statusFilter" class="select" aria-label="กรองตามสถานะ">
+        <option value="all">ทุกสถานะ</option>
+        <option value="active">ยังไม่คืนทั้งหมด</option>
+        <option value="borrowed">กำลังยืม</option>
+        <option value="overdue">เกินกำหนด</option>
+        <option value="returned">คืนแล้ว</option>
+      </select>
+      <select id="limitSelect" class="select" aria-label="จำนวนต่อหน้า">
+        <option value="10">10 รายการ/หน้า</option>
+        <option value="20">20 รายการ/หน้า</option>
+        <option value="50">50 รายการ/หน้า</option>
+      </select>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnReset"><i class="fa-solid fa-rotate-left"></i> ล้างตัวกรอง</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-top">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> รายการประวัติ</h3>
+        <span class="small muted" id="tableInfo">-</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" style="min-width:980px">
+          <thead>
+            <tr>
+              <th>รหัสใบยืม / ผู้ยืม</th>
+              <th>รายการหนังสือ</th>
+              <th>วันที่ยืม</th>
+              <th>กำหนดคืน</th>
+              <th>วันที่คืนจริง</th>
+              <th>สถานะ</th>
+              <th class="text-end">ค่าปรับ</th>
+              <th class="text-end">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="8" class="loading-row"><span class="spinner"></span> กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span class="info" id="footInfo">-</span>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal รายละเอียดรายการยืม -->
+  <div class="modal-backdrop-custom" id="txModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="รายละเอียดรายการยืม">
+      <div class="modal-head">
+        <div>
+          <h3>รายละเอียดรายการยืม</h3>
+          <p>ข้อมูลจากฐานข้อมูลจริง</p>
+        </div>
+        <button type="button" class="modal-close" data-close="txModal" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="txBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ความปลอดภัย | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="security">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Security Audit &amp; Monitoring</div>
+        <h1>ศูนย์ความปลอดภัย BOOKORA</h1>
+        <p>ตรวจสอบเหตุการณ์ด้านความปลอดภัย บันทึกการใช้งานระบบ (Audit Log) และจัดการบัญชีที่ถูกจำกัดชั่วคราว — เฉพาะผู้ดูแลระบบ (Admin) เท่านั้น</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btnRefresh"><i class="fa-solid fa-rotate"></i> รีเฟรชข้อมูล</button>
+    </div>
+
+    <!-- สรุปภาพรวมความปลอดภัย -->
+    <div class="stat-grid" id="secStatGrid">
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+    </div>
+
+    <!-- Security Alerts -->
+    <div class="card mt-4">
+      <div class="card-head">
+        <h3 class="card-title"><i class="fa-solid fa-bell"></i> Security Alert ล่าสุด (7 วัน)</h3>
+        <span class="small muted">เหตุการณ์เสี่ยงสูงและเหตุการณ์ที่ควรตรวจสอบ</span>
+      </div>
+      <div class="card-body" id="alertList">
+        <div class="loading-block"><span class="spinner"></span><span>กำลังโหลดข้อมูล...</span></div>
+      </div>
+    </div>
+
+    <!-- บัญชีที่ถูกจำกัดชั่วคราว -->
+    <div class="table-card mt-4">
+      <div class="table-top">
+        <h3><i class="fa-solid fa-user-lock"></i> บัญชีที่ถูกจำกัดการเข้าสู่ระบบชั่วคราว</h3>
+        <span class="small muted">ล็อกอัตโนมัติเมื่อ Login ล้มเหลวหลายครั้ง (ไม่ถาวร) — Admin ปลดล็อกได้ทันที</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" style="min-width:820px">
+          <thead>
+            <tr>
+              <th>บัญชี</th>
+              <th>บทบาท</th>
+              <th>ล้มเหลวต่อเนื่อง</th>
+              <th>ถูกจำกัดถึง</th>
+              <th class="text-end">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="lockedBody">
+            <tr><td colspan="5" class="loading-row"><span class="spinner"></span> กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Audit Log -->
+    <div class="filter-bar mt-4">
+      <div class="input-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" class="input" placeholder="ค้นหาชื่อผู้ใช้ Event, IP, Request ID หรือ Path..." autocomplete="off" aria-label="ค้นหา Audit Log">
+      </div>
+      <select id="eventFilter" class="select" aria-label="กรองตาม Event">
+        <option value="">ทุก Event</option>
+        <option value="login">login (เข้าสู่ระบบ)</option>
+        <option value="logout">logout (ออกจากระบบ)</option>
+        <option value="register">register (สมัครสมาชิก)</option>
+        <option value="suspicious_login">suspicious_login (Login ผิดปกติ)</option>
+        <option value="abnormal_login">abnormal_login (Login จาก IP ใหม่)</option>
+        <option value="access_denied">access_denied (ถูกปฏิเสธสิทธิ์)</option>
+        <option value="idor_attempt">idor_attempt (เข้าถึงข้อมูลคนอื่น)</option>
+        <option value="csrf_failed">csrf_failed</option>
+        <option value="origin_rejected">origin_rejected</option>
+        <option value="rate_limit_exceeded">rate_limit_exceeded</option>
+        <option value="invalid_request">invalid_request</option>
+        <option value="file_upload">file_upload</option>
+        <option value="book_create">book_create</option>
+        <option value="book_update">book_update</option>
+        <option value="book_delete">book_delete</option>
+        <option value="member_create">member_create</option>
+        <option value="member_update">member_update</option>
+        <option value="member_delete">member_delete</option>
+        <option value="borrow">borrow (ยืม)</option>
+        <option value="return">return (คืน)</option>
+        <option value="setting_change">setting_change</option>
+        <option value="role_change">role_change</option>
+        <option value="account_status_change">account_status_change</option>
+        <option value="unlock_account">unlock_account</option>
+        <option value="password_change">password_change</option>
+        <option value="profile_update">profile_update</option>
+        <option value="security_error">security_error</option>
+      </select>
+      <select id="resultFilter" class="select" aria-label="กรองตามผลลัพธ์">
+        <option value="">ทุกผลลัพธ์</option>
+        <option value="success">success (สำเร็จ)</option>
+        <option value="failure">failure (ล้มเหลว)</option>
+      </select>
+      <select id="severityFilter" class="select" aria-label="กรองตามระดับความเสี่ยง">
+        <option value="">ทุกระดับ</option>
+        <option value="critical">critical (วิกฤต)</option>
+        <option value="high">high (สูง)</option>
+        <option value="medium">medium (ปานกลาง)</option>
+        <option value="low">low (ต่ำ)</option>
+        <option value="info">info (ข้อมูล)</option>
+      </select>
+      <select id="limitSelect" class="select" aria-label="จำนวนต่อหน้า">
+        <option value="20">20 รายการ/หน้า</option>
+        <option value="50">50 รายการ/หน้า</option>
+        <option value="100">100 รายการ/หน้า</option>
+      </select>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnReset"><i class="fa-solid fa-rotate-left"></i> ล้างตัวกรอง</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-top">
+        <h3><i class="fa-solid fa-clipboard-list"></i> Audit Log</h3>
+        <span class="small muted" id="tableInfo">-</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" style="min-width:1040px">
+          <thead>
+            <tr>
+              <th>เวลา</th>
+              <th>ระดับ</th>
+              <th>Event</th>
+              <th>ผู้ใช้งาน</th>
+              <th>ผล</th>
+              <th>IP</th>
+              <th>เส้นทาง</th>
+              <th class="text-end">รายละเอียด</th>
+            </tr>
+          </thead>
+          <tbody id="logBody">
+            <tr><td colspan="8" class="loading-row"><span class="spinner"></span> กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span class="info" id="footInfo">-</span>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+
+    <p class="small muted mt-3"><i class="fa-solid fa-lock"></i> Audit Log บันทึกเพิ่มอย่างเดียว (append-only) ไม่มี API สำหรับแก้ไขหรือลบ และไม่บันทึก Password, Session Token หรือ Secret ใด ๆ</p>
+  </main>
+
+  <!-- Modal รายละเอียด Audit Log -->
+  <div class="modal-backdrop-custom" id="logModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="รายละเอียด Audit Log">
+      <div class="modal-head">
+        <div>
+          <h3>รายละเอียดเหตุการณ์</h3>
+          <p>ข้อมูลจากตาราง audit_logs (MySQL)</p>
+        </div>
+        <button type="button" class="modal-close" data-close="logModal" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="logBodyDetail"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/security.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ยืมหนังสือ | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="borrow">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Borrow Desk</div>
+        <h1 id="borrowTitle">ยืมหนังสือ</h1>
+        <p id="borrowSubtitle">เลือกสมาชิกและหนังสือที่ต้องการยืม ระบบจะตรวจสอบจำนวนคงเหลือและโควตาก่อนบันทึกจริง</p>
+      </div>
+    </div>
+
+    <div class="borrow-layout">
+      <div>
+        <!-- ขั้นที่ 1: สมาชิก -->
+        <div class="card step-card mb-3">
+          <div class="step-title"><span class="step-num">1</span> เลือกสมาชิกผู้ยืม</div>
+          <div id="memberArea">
+            <div class="loading-block"><span class="spinner"></span><span>กำลังโหลดรายชื่อสมาชิก...</span></div>
+          </div>
+          <div class="member-info hidden" id="memberInfo"></div>
+        </div>
+
+        <!-- ขั้นที่ 2: หนังสือ -->
+        <div class="card step-card">
+          <div class="step-title"><span class="step-num">2</span> เลือกหนังสือที่ต้องการยืม</div>
+          <div class="filter-bar" style="margin-bottom:0">
+            <div class="input-icon">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" id="bookSearch" class="input" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หรือ ISBN..." autocomplete="off" aria-label="ค้นหาหนังสือ">
+            </div>
+            <select id="bookCategory" class="select" aria-label="กรองตามหมวดหมู่"><option value="">ทุกหมวดหมู่</option></select>
+          </div>
+          <div class="pick-list" id="bookList">
+            <div class="loading-block"><span class="spinner"></span><span>กำลังโหลดหนังสือ...</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- สรุปรายการยืม -->
+      <div class="sticky-side">
+        <div class="summary-panel">
+          <div class="sp-head">
+            <h3 class="card-title"><i class="fa-solid fa-clipboard-check"></i> สรุปรายการยืม</h3>
+          </div>
+          <div class="sp-body">
+            <div class="sp-row"><span class="k">ผู้ยืม</span><span class="v" id="sumMember">-</span></div>
+            <div class="sp-row"><span class="k">วันที่ยืม</span><span class="v" id="sumBorrowDate">-</span></div>
+            <div class="sp-row"><span class="k">กำหนดคืน (อัตโนมัติ)</span><span class="v" id="sumDueDate">-</span></div>
+            <div class="sp-row"><span class="k">อัตราค่าปรับ (ถ้าเกินกำหนด)</span><span class="v" id="sumFineRate">-</span></div>
+            <div class="sp-row"><span class="k">จำนวนรายการ</span><span class="v" id="sumItems">0 รายการ</span></div>
+
+            <div class="mt-2" id="cartList"></div>
+
+            <div class="notice notice-blue mt-2" style="padding:11px 13px;font-size:.78rem" id="quotaNotice">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>กำหนดวันคืนคำนวณอัตโนมัติจากจำนวนวันยืมของห้องสมุด</span>
+            </div>
+
+            <div class="d-grid mt-3">
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="btnBorrow" disabled>
+                <i class="fa-solid fa-book-open-reader"></i> ยืนยันการยืมหนังสือ
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/borrow.js"></script>
+</body>
+</html>

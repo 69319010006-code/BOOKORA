@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แดชบอร์ด | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="dashboard">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Library Overview</div>
+        <h1 id="dashGreeting">แดชบอร์ดห้องสมุด</h1>
+        <p>ภาพรวมหนังสือ สมาชิก และสถิติการยืม-คืนทั้งหมดจากฐานข้อมูลจริง</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btnRefresh"><i class="fa-solid fa-rotate"></i> รีเฟรชข้อมูล</button>
+    </div>
+
+    <div id="overdueNotice"></div>
+    <div id="securityAlerts"></div>
+
+    <div class="stat-grid" id="statGrid">
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+      <div class="stat-card"><div class="loading-block"><span class="spinner"></span></div></div>
+    </div>
+
+    <div id="summaryLine"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><i class="fa-solid fa-chart-column"></i> สถิติการยืมรายเดือน</h3>
+          <span class="small muted">6 เดือนล่าสุด (นับตามใบยืม)</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-box"><canvas id="monthlyChart" aria-label="กราฟสถิติการยืมรายเดือน"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><i class="fa-solid fa-chart-pie"></i> หนังสือตามหมวดหมู่ (DDC)</h3>
+          <span class="small muted">5 หมวดที่มีเล่มมากที่สุด</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-box"><canvas id="categoryChart" aria-label="กราฟสัดส่วนหนังสือตามหมวดหมู่"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="table-card">
+        <div class="table-top">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> รายการยืม-คืนล่าสุด</h3>
+          <a class="link-more" href="history.html">ดูทั้งหมด <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" style="min-width:620px">
+            <thead>
+              <tr><th>รหัส / ผู้ยืม</th><th>รายการหนังสือ</th><th>กำหนดคืน</th><th>สถานะ</th></tr>
+            </thead>
+            <tbody id="recentBody">
+              <tr><td colspan="4" class="loading-row"><span class="spinner"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-top">
+          <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--red)"></i> หนังสือเกินกำหนดคืน</h3>
+          <a class="link-more" href="returns.html">ไปหน้าคืนหนังสือ <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" style="min-width:560px">
+            <thead>
+              <tr><th>รหัส / ผู้ยืม</th><th>รายการหนังสือ</th><th>กำหนดคืน</th><th>เกินกำหนด</th></tr>
+            </thead>
+            <tbody id="overdueBody">
+              <tr><td colspan="4" class="loading-row"><span class="spinner"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

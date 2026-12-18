@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สำรวจหนังสือ | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="catalog" data-public="1">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Explore the Collection</div>
+        <h1>สำรวจหนังสือ</h1>
+        <p>ค้นหาจากชื่อหนังสือ ผู้แต่ง หรือ ISBN กรองตามหมวดหมู่และสถานะ แล้วเลือกหนังสือเล่มต่อไปของคุณ</p>
+      </div>
+    </div>
+
+    <div class="catalog-toolbar">
+      <div class="input-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" class="input" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง ISBN หรือสำนักพิมพ์..." autocomplete="off" aria-label="ค้นหาหนังสือ">
+      </div>
+      <select id="filterCategory" class="select" aria-label="กรองตามหมวดหมู่">
+        <option value="">ทุกหมวดหมู่</option>
+      </select>
+      <select id="filterStatus" class="select" aria-label="กรองตามสถานะ">
+        <option value="">ทุกสถานะ</option>
+        <option value="available">พร้อมให้ยืม</option>
+        <option value="borrowed">ถูกยืมครบ</option>
+      </select>
+      <select id="sortSelect" class="select" aria-label="เรียงลำดับ">
+        <option value="newest">มาใหม่ล่าสุด</option>
+        <option value="popular">ยอดนิยม</option>
+        <option value="title">ชื่อเรื่อง ก-ฮ</option>
+        <option value="available">เหลือเล่มมากที่สุด</option>
+      </select>
+      <div class="view-toggle" role="group" aria-label="มุมมองการแสดงผล">
+        <button type="button" id="viewGrid" class="active" title="มุมมองตาราง" aria-label="มุมมองตาราง"><i class="fa-solid fa-table-cells-large"></i></button>
+        <button type="button" id="viewList" title="มุมมองรายการ" aria-label="มุมมองรายการ"><i class="fa-solid fa-list"></i></button>
+      </div>
+    </div>
+
+    <div class="flex-between mb-2">
+      <div class="catalog-count" id="resultInfo">กำลังโหลด...</div>
+      <button type="button" id="btnReset" class="btn btn-ghost btn-sm"><i class="fa-solid fa-rotate-left"></i> ล้างตัวกรอง</button>
+    </div>
+
+    <div id="guestNotice" class="notice notice-blue mb-3" hidden>
+      <i class="fa-solid fa-eye"></i>
+      <span><b>โหมดผู้เยี่ยมชม (อ่านอย่างเดียว):</b> คุณดูรายละเอียดหนังสือได้โดยไม่ต้องสมัครสมาชิก — หากต้องการยืมหนังสือ กรุณา <a href="login.html" style="color:var(--navy);font-weight:700;text-decoration:underline">เข้าสู่ระบบ</a> หรือ <a href="register.html" style="color:var(--navy);font-weight:700;text-decoration:underline">สมัครสมาชิก</a></span>
+    </div>
+
+    <div id="catalogBody"></div>
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <!-- Modal รายละเอียดหนังสือ -->
+  <div class="modal-backdrop-custom" id="detailModal" aria-hidden="true">
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-label="รายละเอียดหนังสือ">
+      <div class="modal-head">
+        <div><h3>รายละเอียดหนังสือ</h3></div>
+        <button type="button" class="modal-close" data-close="detailModal" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/catalog.js"></script>
+</body>
+</html>

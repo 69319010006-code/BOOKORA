@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="login" data-public="1">
+  <div class="auth-shell">
+    <aside class="auth-art">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
+        <span class="brand-text">BOOKORA<span class="brand-dot">.</span></span>
+      </a>
+      <div class="auth-art-inner">
+        <div class="eyebrow" style="color:var(--orange)">Your Next Chapter Starts Here</div>
+        <h1>เปิดประตูสู่<span>โลกของหนังสือ</span>ที่รอคุณอยู่</h1>
+        <p>BOOKORA คือระบบยืม-คืนหนังสือห้องสมุดที่ออกแบบให้เรียบง่าย ใช้งานได้จริง ค้นหาหนังสือ จองการยืม ติดตามกำหนดคืน และรับการแจ้งเตือนได้ในที่เดียว</p>
+      </div>
+      <div class="auth-quote">“หนังสือคือบทสนทนาที่ไม่มีวันจบ” — ทุกบทต่อไปรอคุณอยู่ในคลังของเรา</div>
+    </aside>
+
+    <section class="auth-form-wrap">
+      <div class="auth-card">
+        <a class="auth-back" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าแรก</a>
+        <h2>ยินดีต้อนรับกลับมา</h2>
+        <p class="auth-sub">เข้าสู่ระบบเพื่อยืมหนังสือและจัดการกิจกรรมการอ่านของคุณ</p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="username">ชื่อผู้ใช้</label>
+            <div class="input-icon">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="username" name="username" class="input" placeholder="เช่น admin หรือ M001" autocomplete="username" required>
+            </div>
+            <div class="form-error" data-error="username"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">รหัสผ่าน</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="password" name="password" class="input" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required>
+            </div>
+            <div class="form-error" data-error="password"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnLogin">
+            <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
+          </button>
+        </form>
+
+        <div class="auth-alt">ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิก</a></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

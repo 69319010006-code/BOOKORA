@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมัครสมาชิก | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="register" data-public="1">
+  <div class="auth-shell">
+    <aside class="auth-art">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
+        <span class="brand-text">BOOKORA<span class="brand-dot">.</span></span>
+      </a>
+      <div class="auth-art-inner">
+        <div class="eyebrow" style="color:var(--orange)">Join the Library</div>
+        <h1>เริ่มต้น<span>บทใหม่</span>ด้วยบัตรสมาชิก BOOKORA</h1>
+        <p>สมัครสมาชิกฟรี รับรหัสสมาชิกทันที ยืมหนังสือได้จริง ตรวจสอบกำหนดคืน และรับการแจ้งเตือนก่อนถึงกำหนดคืนโดยไม่พลาด</p>
+      </div>
+      <div class="auth-quote">“การอ่านคือการเดินทางที่ไม่ต้องมีกระเป๋า” — เริ่มการเดินทางของคุณวันนี้</div>
+    </aside>
+
+    <section class="auth-form-wrap">
+      <div class="auth-card" style="max-width:480px">
+        <a class="auth-back" href="index.html"><i class="fa-solid fa-arrow-left"></i> กลับหน้าแรก</a>
+        <h2>สมัครสมาชิก</h2>
+        <p class="auth-sub">กรอกข้อมูลเพื่อสร้างบัญชีสมาชิกห้องสมุด (ช่องที่มีเครื่องหมาย * จำเป็นต้องกรอก)</p>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="regFullName">ชื่อ-นามสกุล <span class="req">*</span></label>
+            <div class="input-icon"><i class="fa-regular fa-id-card"></i>
+              <input type="text" id="regFullName" name="full_name" class="input" placeholder="เช่น สมชาย ใจดี" maxlength="150" required>
+            </div>
+            <div class="form-error" data-error="full_name"></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="regUsername">ชื่อผู้ใช้ <span class="req">*</span></label>
+              <input type="text" id="regUsername" name="username" class="input" placeholder="อังกฤษ/ตัวเลข 4-30 ตัว" maxlength="30" autocomplete="username" required>
+              <div class="form-error" data-error="username"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regClassroom">ห้องเรียน <span class="req">*</span></label>
+              <input type="text" id="regClassroom" name="classroom" class="input" placeholder="เช่น IT-2/1" maxlength="50" required>
+              <div class="form-error" data-error="classroom"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regEmail">อีเมล <span class="req">*</span></label>
+              <input type="email" id="regEmail" name="email" class="input" placeholder="name@student.ac.th" maxlength="150" autocomplete="email" required>
+              <div class="form-error" data-error="email"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPhone">เบอร์โทรศัพท์ <span class="req">*</span></label>
+              <input type="tel" id="regPhone" name="phone" class="input" placeholder="08xxxxxxxx" maxlength="15" required>
+              <div class="form-error" data-error="phone"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPassword">รหัสผ่าน <span class="req">*</span></label>
+              <input type="password" id="regPassword" name="password" class="input" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="new-password" required>
+              <div class="form-error" data-error="password"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regConfirm">ยืนยันรหัสผ่าน <span class="req">*</span></label>
+              <input type="password" id="regConfirm" name="confirm_password" class="input" placeholder="กรอกรหัสผ่านอีกครั้ง" autocomplete="new-password" required>
+              <div class="form-error" data-error="confirm_password"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg mt-2" id="btnRegister">
+            <i class="fa-solid fa-user-plus"></i> สมัครสมาชิก
+          </button>
+        </form>
+
+        <div class="auth-alt">มีบัญชีอยู่แล้ว? <a href="login.html">เข้าสู่ระบบ</a></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "bookora-backend",
+  "version": "1.0.0",
+  "description": "BOOKORA — Library Management System (Express.js + MySQL REST API)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "init-db": "node scripts/initDb.js",
+    "test:security": "node tests/security.test.js"
+  },
+  "keywords": [
+    "library",
+    "bookora",
+    "express",
+    "mysql",
+    "library-management-system"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.18.1",
+    "helmet": "^9.0.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.11.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "overrides": {
+    "express-mysql-session": {
+      "mysql2": "$mysql2"
+    }
+  }
+}

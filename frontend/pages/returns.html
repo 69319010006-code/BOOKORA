@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คืนหนังสือ | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="returns">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Return Desk</div>
+        <h1>คืนหนังสือ</h1>
+        <p>ค้นหาใบยืม บันทึกการคืนจริง ระบบอัปเดตจำนวนหนังสือคงเหลือและคำนวณค่าปรับอัตโนมัติตามจำนวนวันที่เกินกำหนด</p>
+      </div>
+      <button type="button" class="btn btn-ghost hidden" id="btnSettings"><i class="fa-solid fa-sliders"></i> ตั้งค่าค่าปรับ / ระบบ</button>
+    </div>
+
+    <div id="settingSummary"></div>
+
+    <div class="filter-bar">
+      <div class="input-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" class="input" placeholder="ค้นหารหัสใบยืม ชื่อสมาชิก หรือชื่อหนังสือ..." autocomplete="off" aria-label="ค้นหารายการยืม">
+      </div>
+      <div class="tabs" role="tablist" aria-label="กรองสถานะ">
+        <button type="button" class="active" data-status="active">ยังไม่คืนทั้งหมด</button>
+        <button type="button" data-status="overdue">เกินกำหนดคืน</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-top">
+        <h3><i class="fa-solid fa-arrow-rotate-left"></i> รายการที่ยังไม่คืน</h3>
+        <span class="small muted" id="tableInfo">-</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" style="min-width:900px">
+          <thead>
+            <tr>
+              <th>รหัสใบยืม / ผู้ยืม</th>
+              <th>รายการหนังสือ</th>
+              <th>วันที่ยืม</th>
+              <th>กำหนดคืน</th>
+              <th>สถานะ</th>
+              <th>ค่าปรับ (ประมาณ)</th>
+              <th class="text-end">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="returnBody">
+            <tr><td colspan="7" class="loading-row"><span class="spinner"></span> กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span class="info" id="footInfo">-</span>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal ตั้งค่าระบบ -->
+  <div class="modal-backdrop-custom" id="settingsModal" aria-hidden="true">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="settingsTitle">ตั้งค่าค่าปรับและระบบ</h3>
+          <p>ใช้กับรายการยืม-คืนใหม่ทั้งหมดทันที</p>
+        </div>
+        <button type="button" class="modal-close" data-close="settingsModal" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="settingsForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="setLibrary">ชื่อห้องสมุด / ระบบ</label>
+            <input type="text" id="setLibrary" name="library_name" class="input" maxlength="100" required>
+            <div class="form-error" data-error="library_name"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setFine">อัตราค่าปรับ (บาท/วัน) <span class="req">*</span></label>
+            <input type="number" id="setFine" name="fine_per_day" class="input" min="0" max="1000" step="0.01" required>
+            <div class="form-error" data-error="fine_per_day"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setLoanDays">จำนวนวันยืม <span class="req">*</span></label>
+            <input type="number" id="setLoanDays" name="loan_days" class="input" min="1" max="90" step="1" required>
+            <div class="form-error" data-error="loan_days"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setDueSoon">แจ้งเตือนล่วงหน้า (วัน) <span class="req">*</span></label>
+            <input type="number" id="setDueSoon" name="due_soon_days" class="input" min="1" max="30" step="1" required>
+            <div class="form-error" data-error="due_soon_days"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setMaxBooks">โควตายืมเริ่มต้น (เล่ม) <span class="req">*</span></label>
+            <input type="number" id="setMaxBooks" name="max_books_default" class="input" min="1" max="20" step="1" required>
+            <div class="form-error" data-error="max_books_default"></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="settingsModal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveSettings"><i class="fa-solid fa-floppy-disk"></i> บันทึกการตั้งค่า</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/returns.js"></script>
+</body>
+</html>

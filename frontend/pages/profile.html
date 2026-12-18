@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โปรไฟล์ของฉัน | BOOKORA</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="../js/theme-preload.js"></script>
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="profile">
+  <div id="siteNav"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">My Account</div>
+        <h1>โปรไฟล์ของฉัน</h1>
+        <p>จัดการข้อมูลส่วนตัว เปลี่ยนรหัสผ่าน ดูหนังสือที่กำลังยืม และติดตามการแจ้งเตือนทั้งหมดของคุณ</p>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <!-- คอลัมน์ซ้าย: ข้อมูลโปรไฟล์ + ฟอร์ม -->
+      <div>
+        <div class="card profile-card mb-3" id="profileCard">
+          <div class="loading-block"><span class="spinner"></span><span>กำลังโหลดโปรไฟล์...</span></div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-user-pen"></i> แก้ไขข้อมูลส่วนตัว</h3>
+          </div>
+          <div class="card-body">
+            <form id="profileForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label class="form-label" for="pfFullName">ชื่อ-นามสกุล <span class="req">*</span></label>
+                  <input type="text" id="pfFullName" name="full_name" class="input" maxlength="150" required>
+                  <div class="form-error" data-error="full_name"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pfEmail">อีเมล <span class="req">*</span></label>
+                  <input type="email" id="pfEmail" name="email" class="input" maxlength="150" required>
+                  <div class="form-error" data-error="email"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pfPhone">เบอร์โทรศัพท์ <span class="req">*</span></label>
+                  <input type="tel" id="pfPhone" name="phone" class="input" maxlength="15" required>
+                  <div class="form-error" data-error="phone"></div>
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="pfClassroom">ห้องเรียน / หน่วยงาน <span class="req">*</span></label>
+                  <input type="text" id="pfClassroom" name="classroom" class="input" maxlength="50" required>
+                  <div class="form-error" data-error="classroom"></div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary mt-3" id="btnSaveProfile">
+                <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูลส่วนตัว
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-key"></i> เปลี่ยนรหัสผ่าน</h3>
+          </div>
+          <div class="card-body">
+            <form id="passwordForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label class="form-label" for="pwCurrent">รหัสผ่านปัจจุบัน <span class="req">*</span></label>
+                  <input type="password" id="pwCurrent" name="current_password" class="input" autocomplete="current-password" required>
+                  <div class="form-error" data-error="current_password"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pwNew">รหัสผ่านใหม่ <span class="req">*</span></label>
+                  <input type="password" id="pwNew" name="new_password" class="input" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="new-password" required>
+                  <div class="form-error" data-error="new_password"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pwConfirm">ยืนยันรหัสผ่านใหม่ <span class="req">*</span></label>
+                  <input type="password" id="pwConfirm" name="confirm_password" class="input" autocomplete="new-password" required>
+                  <div class="form-error" data-error="confirm_password"></div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-ghost mt-3" id="btnSavePassword">
+                <i class="fa-solid fa-shield-halved"></i> เปลี่ยนรหัสผ่าน
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- คอลัมน์ขวา: หนังสือกำลังยืม + การแจ้งเตือน -->
+      <div>
+        <div class="card mb-3">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-solid fa-book-open-reader"></i> รายการหนังสือที่กำลังยืม</h3>
+            <span class="small muted" id="quotaInfo"></span>
+          </div>
+          <div class="card-body" id="activeLoans">
+            <div class="loading-block"><span class="spinner"></span><span>กำลังโหลดรายการยืม...</span></div>
+          </div>
+        </div>
+
+        <div class="card" id="notifications">
+          <div class="card-head">
+            <h3 class="card-title"><i class="fa-regular fa-bell"></i> การแจ้งเตือน <span class="pill pill-orange hidden" id="unreadPill">0</span></h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnReadAll"><i class="fa-solid fa-check-double"></i> อ่านทั้งหมด</button>
+          </div>
+          <div class="card-body" id="notifList">
+            <div class="loading-block"><span class="spinner"></span><span>กำลังโหลดการแจ้งเตือน...</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>
